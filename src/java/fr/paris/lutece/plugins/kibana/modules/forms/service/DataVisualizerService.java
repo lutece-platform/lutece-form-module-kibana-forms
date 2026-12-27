@@ -88,7 +88,7 @@ public class DataVisualizerService implements IDataVisualizerService
                     if ( question == null || question.getEntry( ) == null || question.getEntry( ).getEntryType( ) == null )
                     {
                         // question deleted in the forms editor after it was ticked for the indexation: nothing to show
-                        LOGGER.info( "Kibana dashboard of the form {} : indexed question {} no longer exists, skipped", form.getId( ), idQuestion );
+                        LOGGER.debug( "Kibana dashboard of the form {} : indexed question {} no longer exists, skipped", form.getId( ), idQuestion );
                         continue;
                     }
                     String strType = question.getEntry( ).getEntryType( ).getBeanName( );
