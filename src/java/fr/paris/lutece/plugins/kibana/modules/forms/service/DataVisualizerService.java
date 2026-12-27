@@ -46,7 +46,8 @@ import fr.paris.lutece.plugins.kibana.business.GirdLayout;
 import fr.paris.lutece.plugins.kibana.service.IDataVisualizerService;
 import fr.paris.lutece.plugins.kibana.service.SavedObjectService;
 import fr.paris.lutece.plugins.kibana.service.VisualizationService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -59,6 +60,7 @@ import org.json.JSONObject;
 @ApplicationScoped
 public class DataVisualizerService implements IDataVisualizerService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     public static final String DATA_SOURCE_ID = "FormsDataSource";
 
     @Override
@@ -86,7 +88,7 @@ public class DataVisualizerService implements IDataVisualizerService
                     if ( question == null || question.getEntry( ) == null || question.getEntry( ).getEntryType( ) == null )
                     {
                         // question deleted in the forms editor after it was ticked for the indexation: nothing to show
-                        AppLogService.info( "Kibana dashboard of the form {} : indexed question {} no longer exists, skipped", form.getId( ), idQuestion );
+                        LOGGER.info( "Kibana dashboard of the form {} : indexed question {} no longer exists, skipped", form.getId( ), idQuestion );
                         continue;
                     }
                     String strType = question.getEntry( ).getEntryType( ).getBeanName( );

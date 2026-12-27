@@ -37,10 +37,12 @@ import fr.paris.lutece.plugins.forms.business.FormResponse;
 import fr.paris.lutece.plugins.forms.business.form.search.IndexerAction;
 import fr.paris.lutece.portal.business.event.EventRessourceListener;
 import fr.paris.lutece.portal.business.event.ResourceEvent;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class FormResponseIndexerEventListener implements EventRessourceListener
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final String CONSTANT_FORM_RESPONSE_LISTENER_NAME = "FormResponseIndexerEventListener";
 
     @Override
@@ -89,7 +91,7 @@ public class FormResponseIndexerEventListener implements EventRessourceListener
         }
         catch( NumberFormatException e )
         {
-            AppLogService.error( "Unable to parse given event id ressource to integer " + event.getIdResource( ), e );
+            LOGGER.error( "Unable to parse given event id ressource to integer " + event.getIdResource( ), e );
         }
     }
 
