@@ -91,7 +91,7 @@ public class FormResponseIndexerEventListener implements EventRessourceListener
         }
         catch( NumberFormatException e )
         {
-            LOGGER.error( "Unable to parse given event id ressource to integer " + event.getIdResource( ), e );
+            LOGGER.debug( "The id of the resource of a form response event is not a number" );
         }
     }
 
